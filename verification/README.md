@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `676b686fbe4a0a2a2813610979f9ae730d6afb35`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `9310f04df6bcd67a4655b6f35289bd407869295f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为数据库 Binlog 二进制事件解析器，校验 0xFE 帧头、事件类型(1=WRITE/2=UPDATE/3=DELETE)、载荷长度与校验和。
 - [独立判据及枚举](model.k) 生成 20 个观察值，期望为真的有 3 个，为假的有 17 个。
 - 输入边界为魔数 0..1、事件类型 0..4 与校验和有效位 0..1 共 24 组 Binlog 帧解析。
-- 契约文件 SHA-256 为 `53c3c9ab4516b4e6da707fa2838c841507abd362e3bcc752e54d0545febd028d`。
+- 契约文件 SHA-256 为 `906990bc7e40f0b5791ee4b2c0742cc207c06d09a3fe7ea577e2efd99e372165`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if buf[end] != core::ev_crc(buf, 0, end) {` 改为 `    if buf[end] == core::ev_crc(buf, 0, end) {` 后，第 4 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if buf[end] != etl_binlog_core::ev_crc(buf, 0, end) {` 改为 `    if buf[end] == etl_binlog_core::ev_crc(buf, 0, end) {` 后，第 4 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

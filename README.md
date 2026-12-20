@@ -1,6 +1,6 @@
 # k-etl-binlog
 
-K0746 · 数据库变更日志 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0746 · 数据库变更日志 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 数据库 Binlog 二进制事件解析器，校验 0xFE 帧头、事件类型(1=WRITE/2=UPDATE/3=DELETE)、载荷长度与校验和。
 
@@ -11,7 +11,7 @@ K0746 · 数据库变更日志 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import etl_binlog;`：
 
 ```sh
-k add kense-labs/k-etl-binlog --version "^0.1.0"
+k add kense-labs/k-etl-binlog --version "^0.1.1"
 k lock
 k audit
 ```
