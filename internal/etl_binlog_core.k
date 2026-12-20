@@ -1,4 +1,4 @@
-namespace core;
+namespace etl_binlog_core;
 
 import std;
 

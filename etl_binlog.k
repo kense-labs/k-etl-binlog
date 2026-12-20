@@ -1,7 +1,7 @@
 namespace etl_binlog;
 
 import std;
-import .internal.core;
+import .internal.etl_binlog_core;
 
 struct BinlogEvent {
     ok:          bool = false,
@@ -24,7 +24,7 @@ fn build_event(out: u8[>..]&, ev_type: i64, table_id: i64, payload: const u8[:])
     out.push(table_id as! u8);
     out.push(payload.len as! u8);
     for i in 0..payload.len { out.push(payload[i]); }
-    let c = core::ev_crc(out[..], 0, out.len);
+    let c = etl_binlog_core::ev_crc(out[..], 0, out.len);
     out.push(c);
 }
 
@@ -42,7 +42,7 @@ fn parse_event(buf: const u8[:]) -> BinlogEvent {
     if end + 1 != buf.len {
         return BinlogEvent { ok: false, rc: 1, .. };
     }
-    if buf[end] != core::ev_crc(buf, 0, end) {
+    if buf[end] != etl_binlog_core::ev_crc(buf, 0, end) {
         return BinlogEvent { ok: false, rc: 3, .. };
     }
     return BinlogEvent { ok: true, rc: 0, ev_type: et, table_id: tid, payload_len: plen };

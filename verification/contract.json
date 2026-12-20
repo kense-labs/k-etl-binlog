@@ -2,7 +2,7 @@
   "scope": "数据库 Binlog 二进制事件解析器，校验 0xFE 帧头、事件类型(1=WRITE/2=UPDATE/3=DELETE)、载荷长度与校验和。",
   "domain": "魔数 0..1、事件类型 0..4 与校验和有效位 0..1 共 24 组 Binlog 帧解析。",
   "mutant": [
-    "    if buf[end] != core::ev_crc(buf, 0, end) {",
-    "    if buf[end] == core::ev_crc(buf, 0, end) {"
+    "    if buf[end] != etl_binlog_core::ev_crc(buf, 0, end) {",
+    "    if buf[end] == etl_binlog_core::ev_crc(buf, 0, end) {"
   ]
 }
