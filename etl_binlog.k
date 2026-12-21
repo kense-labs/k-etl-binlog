@@ -11,14 +11,14 @@ struct BinlogEvent {
     payload_len: i64  = 0,
 }
 
-fn binlog_diagnostic(rc: i64) -> const u8[:] {
+inline fn binlog_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid binlog header or magic"; }
     if rc == 2 { return "unsupported binlog event type"; }
     return "corrupted binlog event checksum";
 }
 
-fn build_event(out: u8[>..]&, ev_type: i64, table_id: i64, payload: const u8[:]) {
+inline fn build_event(out: u8[>..]&, ev_type: i64, table_id: i64, payload: const u8[:]) {
     out.push(0xFE);
     out.push(ev_type as! u8);
     out.push(table_id as! u8);
@@ -28,7 +28,7 @@ fn build_event(out: u8[>..]&, ev_type: i64, table_id: i64, payload: const u8[:])
     out.push(c);
 }
 
-fn parse_event(buf: const u8[:]) -> BinlogEvent {
+inline fn parse_event(buf: const u8[:]) -> BinlogEvent {
     if buf.len < 5 || buf[0] != 0xFE {
         return BinlogEvent { ok: false, rc: 1, .. };
     }
